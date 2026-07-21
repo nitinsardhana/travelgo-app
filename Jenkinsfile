@@ -3,7 +3,7 @@ pipeline {
 
     environment {
         IMAGE_NAME = "travelgo"
-        KUBECONFIG = "/tmp/kubeconfig"
+        KUBECONFIG = "/var/jenkins_home/kubeconfig"
     }
 
     stages {
@@ -17,13 +17,12 @@ pipeline {
         stage('Configure Kubeconfig') {
             steps {
                 sh '''
-                cp /var/jenkins_home/.kube/config /tmp/kubeconfig
+                cp /var/jenkins_home/.kube/config \
+                /var/jenkins_home/kubeconfig
 
                 sed -i \
                 's#https://127.0.0.1:[0-9]*#https://travelgo-control-plane:6443#g' \
-                /tmp/kubeconfig
-
-                export KUBECONFIG=/tmp/kubeconfig
+                /var/jenkins_home/kubeconfig
 
                 kubectl get nodes
                 '''
@@ -49,25 +48,14 @@ pipeline {
             }
         }
 
-        stage('Update Deployment Image') {
-            steps {
-                sh '''
-                export KUBECONFIG=/tmp/kubeconfig
-
-                kubectl set image \
-                deployment/travelgo-deployment \
-                travelgo=${IMAGE_NAME}:${BUILD_NUMBER} \
-                --record || true
-                '''
-            }
-        }
-
         stage('Deploy') {
             steps {
                 sh '''
-                export KUBECONFIG=/tmp/kubeconfig
-
                 kubectl apply -f k8s/
+
+                kubectl set image \
+                deployment/travelgo-deployment \
+                travelgo=${IMAGE_NAME}:${BUILD_NUMBER} || true
                 '''
             }
         }
@@ -75,14 +63,25 @@ pipeline {
         stage('Verify') {
             steps {
                 sh '''
-                export KUBECONFIG=/tmp/kubeconfig
-
                 kubectl rollout status \
                 deployment/travelgo-deployment
 
+                kubectl get deployments
+                kubectl get rs
                 kubectl get pods -o wide
+                kubectl get svc
                 '''
             }
+        }
+    }
+
+    post {
+        success {
+            echo 'Deployment Successful'
+        }
+
+        failure {
+            echo 'Deployment Failed'
         }
     }
 }
