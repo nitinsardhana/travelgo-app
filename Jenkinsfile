@@ -53,6 +53,10 @@ pipeline {
         }
 
         stage('Load Image Into Kind') {
+            when {
+                branch 'main'
+            }
+
             steps {
                 sh '''
                 kind load docker-image \
@@ -62,7 +66,26 @@ pipeline {
             }
         }
 
+        stage('Approval') {
+            when {
+                branch 'main'
+            }
+
+            steps {
+                timeout(time: 1, unit: 'HOURS') {
+                    input(
+                        message: 'Deploy TravelGo to Kubernetes?',
+                        ok: 'Deploy'
+                    )
+                }
+            }
+        }
+
         stage('Deploy Using Helm') {
+            when {
+                branch 'main'
+            }
+
             steps {
                 sh '''
                 helm upgrade \
@@ -74,24 +97,24 @@ pipeline {
         }
 
         stage('Verify Deployment') {
+            when {
+                branch 'main'
+            }
+
             steps {
                 sh '''
                 kubectl rollout status deployment/travelgo-deployment
 
-                echo "========================"
-                echo "Deployments"
+                echo "===== Deployments ====="
                 kubectl get deployments
 
-                echo "========================"
-                echo "ReplicaSets"
+                echo "===== ReplicaSets ====="
                 kubectl get rs
 
-                echo "========================"
-                echo "Pods"
+                echo "===== Pods ====="
                 kubectl get pods -o wide
 
-                echo "========================"
-                echo "Services"
+                echo "===== Services ====="
                 kubectl get svc
                 '''
             }
@@ -101,11 +124,11 @@ pipeline {
     post {
 
         success {
-            echo 'TravelGo Deployment Successful 🚀'
+            echo 'TravelGo Pipeline Successful 🚀'
         }
 
         failure {
-            echo 'Pipeline Failed ❌'
+            echo 'TravelGo Pipeline Failed ❌'
         }
 
         always {
