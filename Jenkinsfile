@@ -29,6 +29,22 @@ pipeline {
             }
         }
 
+        stage('SonarQube Analysis') {
+            steps {
+
+                script {
+                    scannerHome = tool 'sonar-scanner'
+                }
+
+                withSonarQubeEnv('sonarqube') {
+
+                    sh """
+                    ${scannerHome}/bin/sonar-scanner
+                    """
+                }
+            }
+        }
+
         stage('Build Docker Image') {
             steps {
                 sh '''
@@ -48,25 +64,24 @@ pipeline {
             }
         }
 
-        stage('Deploy') {
+        stage('Deploy Using Helm') {
             steps {
                 sh '''
-                kubectl apply -f k8s/
-
-                kubectl set image \
-                deployment/travelgo-deployment \
-                travelgo=${IMAGE_NAME}:${BUILD_NUMBER} || true
+                helm upgrade \
+                --install travelgo \
+                ./travelgo-chart \
+                --set image.tag=${BUILD_NUMBER}
                 '''
             }
         }
 
-        stage('Verify') {
+        stage('Verify Deployment') {
             steps {
                 sh '''
                 kubectl rollout status \
                 deployment/travelgo-deployment
 
-                kubectl get deployments
+                kubectl get deployment
                 kubectl get rs
                 kubectl get pods -o wide
                 kubectl get svc
@@ -76,12 +91,13 @@ pipeline {
     }
 
     post {
+
         success {
-            echo 'Deployment Successful'
+            echo 'TravelGo deployment successful'
         }
 
         failure {
-            echo 'Deployment Failed'
+            echo 'Pipeline failed'
         }
     }
 }
