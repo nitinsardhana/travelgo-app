@@ -14,6 +14,18 @@ pipeline {
             }
         }
 
+        stage('Debug Branch') {
+            steps {
+                echo "BRANCH_NAME = ${env.BRANCH_NAME}"
+                echo "GIT_BRANCH  = ${env.GIT_BRANCH}"
+
+                sh '''
+                echo "===== Environment Variables ====="
+                env | sort | grep -E "BRANCH|GIT"
+                '''
+            }
+        }
+
         stage('Configure Kubeconfig') {
             steps {
                 sh '''
@@ -32,9 +44,11 @@ pipeline {
         stage('SonarQube Analysis') {
             steps {
                 script {
+
                     def scannerHome = tool 'sonar-scanner'
 
                     withSonarQubeEnv('sonarqube') {
+
                         sh """
                         ${scannerHome}/bin/sonar-scanner
                         """
@@ -53,8 +67,11 @@ pipeline {
         }
 
         stage('Load Image Into Kind') {
+
             when {
-                branch 'main'
+                expression {
+                    return env.GIT_BRANCH?.contains("main")
+                }
             }
 
             steps {
@@ -67,12 +84,16 @@ pipeline {
         }
 
         stage('Approval') {
+
             when {
-                branch 'main'
+                expression {
+                    return env.GIT_BRANCH?.contains("main")
+                }
             }
 
             steps {
                 timeout(time: 1, unit: 'HOURS') {
+
                     input(
                         message: 'Deploy TravelGo to Kubernetes?',
                         ok: 'Deploy'
@@ -82,8 +103,11 @@ pipeline {
         }
 
         stage('Deploy Using Helm') {
+
             when {
-                branch 'main'
+                expression {
+                    return env.GIT_BRANCH?.contains("main")
+                }
             }
 
             steps {
@@ -97,8 +121,11 @@ pipeline {
         }
 
         stage('Verify Deployment') {
+
             when {
-                branch 'main'
+                expression {
+                    return env.GIT_BRANCH?.contains("main")
+                }
             }
 
             steps {
