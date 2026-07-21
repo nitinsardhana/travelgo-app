@@ -31,16 +31,14 @@ pipeline {
 
         stage('SonarQube Analysis') {
             steps {
-
                 script {
-                    scannerHome = tool 'sonar-scanner'
-                }
+                    def scannerHome = tool 'sonar-scanner'
 
-                withSonarQubeEnv('sonarqube') {
-
-                    sh """
-                    ${scannerHome}/bin/sonar-scanner
-                    """
+                    withSonarQubeEnv('sonarqube') {
+                        sh """
+                        ${scannerHome}/bin/sonar-scanner
+                        """
+                    }
                 }
             }
         }
@@ -78,12 +76,22 @@ pipeline {
         stage('Verify Deployment') {
             steps {
                 sh '''
-                kubectl rollout status \
-                deployment/travelgo-deployment
+                kubectl rollout status deployment/travelgo-deployment
 
-                kubectl get deployment
+                echo "========================"
+                echo "Deployments"
+                kubectl get deployments
+
+                echo "========================"
+                echo "ReplicaSets"
                 kubectl get rs
+
+                echo "========================"
+                echo "Pods"
                 kubectl get pods -o wide
+
+                echo "========================"
+                echo "Services"
                 kubectl get svc
                 '''
             }
@@ -93,11 +101,15 @@ pipeline {
     post {
 
         success {
-            echo 'TravelGo deployment successful'
+            echo 'TravelGo Deployment Successful 🚀'
         }
 
         failure {
-            echo 'Pipeline failed'
+            echo 'Pipeline Failed ❌'
+        }
+
+        always {
+            cleanWs()
         }
     }
 }
