@@ -1,24 +1,12 @@
-\# TravelGo Enterprise DevSecOps Platform Documentation
+\# 📚 TravelGo Engineering Handbook
 
 
 
-Welcome to the engineering documentation for the TravelGo Enterprise Platform.
+Welcome to the engineering documentation for the \*\*TravelGo Enterprise DevSecOps Platform\*\*.
 
 
 
-\---
-
-
-
-\## Documentation Structure
-
-
-
-\### Architecture
-
-
-
-Overall platform architecture and design diagrams.
+This documentation captures every concept learned, implemented, and documented while building an enterprise-grade platform from scratch.
 
 
 
@@ -26,51 +14,37 @@ Overall platform architecture and design diagrams.
 
 
 
-\### ADR
+\# Documentation Sections
 
 
 
-Architecture Decision Records.
+\## 🏗 Architecture
 
 
 
-Documents explaining why a technology or design decision was chosen.
+Overall platform architecture and engineering diagrams.
 
 
 
-\---
+\### Completed
 
 
 
-\### CI/CD
+\- Jenkins Architecture
+
+\- Platform Roadmap
 
 
 
-Continuous Integration and Continuous Deployment concepts.
+\### Coming Soon
 
 
 
-\---
+\- Enterprise CI/CD Architecture
 
+\- Kubernetes Architecture
 
-
-\### Jenkins
-
-
-
-Jenkins pipelines, shared libraries, Groovy and enterprise workflows.
-
-
-
-\---
-
-
-
-\### Kubernetes
-
-
-
-Cluster architecture, deployments, services, ingress, networking and troubleshooting.
+\- AWS Architecture
 
 
 
@@ -78,51 +52,25 @@ Cluster architecture, deployments, services, ingress, networking and troubleshoo
 
 
 
-\### Terraform
+\## 📜 Architecture Decision Records (ADR)
 
 
 
-Infrastructure as Code documentation.
+Documents explaining why specific technologies and design decisions were chosen.
 
 
 
-\---
+Examples:
 
 
 
-\### AWS
+\- Why Jenkins
 
+\- Why Helm
 
+\- Why ArgoCD
 
-Cloud architecture and deployment.
-
-
-
-\---
-
-
-
-\### Security
-
-
-
-DevSecOps
-
-
-
-SonarQube
-
-
-
-Trivy
-
-
-
-Vault
-
-
-
-OWASP
+\- Why Terraform
 
 
 
@@ -130,59 +78,49 @@ OWASP
 
 
 
-\### Observability
+\## 🚀 Jenkins
 
 
 
-Prometheus
+\### Completed
 
 
 
-Grafana
+\- ✅ Why Jenkins
+
+\- ✅ Controller
+
+\- ✅ Build Queue
+
+\- ✅ Agent
+
+\- ✅ Workspace
+
+\- ✅ Executors
+
+\- ✅ Nodes
+
+\- ✅ Labels
 
 
 
-ELK
+\### Coming Soon
 
 
 
-AlertManager
+\- ⏳ Webhooks
 
+\- ⏳ Multibranch Pipelines
 
+\- ⏳ Shared Libraries
 
-\---
+\- ⏳ Pipeline Syntax
 
+\- ⏳ Credentials
 
+\- ⏳ Kubernetes Agents
 
-\### Git
-
-
-
-Git workflows
-
-
-
-Branching
-
-
-
-Pull Requests
-
-
-
-GitFlow
-
-
-
-\---
-
-
-
-\### Microservices
-
-
-
-Documentation for every TravelGo microservice.
+\- ⏳ Enterprise Jenkins Architecture
 
 
 
@@ -190,47 +128,43 @@ Documentation for every TravelGo microservice.
 
 
 
-\### Platform
+\## ☸ Kubernetes
 
 
 
-Overall engineering platform evolution.
+Planned Topics
 
 
 
-\---
+\- Pods
 
+\- ReplicaSets
 
+\- Deployments
 
-\### Runbooks
+\- Services
 
+\- ConfigMaps
 
+\- Secrets
 
-Operational procedures.
+\- Ingress
 
+\- Namespaces
 
+\- RBAC
 
-\---
+\- StatefulSets
 
+\- DaemonSets
 
+\- Jobs
 
-\### Troubleshooting
+\- Networking
 
+\- Storage
 
-
-Common production issues and solutions.
-
-
-
-\---
-
-
-
-\### Learning Journal
-
-
-
-Daily engineering notes and progress.
+\- Troubleshooting
 
 
 
@@ -238,9 +172,325 @@ Daily engineering notes and progress.
 
 
 
-\### Interview Notes
+\## 🌍 Terraform
 
 
 
-Interview preparation based on concepts implemented in this project.
+Planned Topics
+
+
+
+\- Providers
+
+\- Resources
+
+\- Variables
+
+\- Outputs
+
+\- Modules
+
+\- State
+
+\- Backend
+
+\- Workspaces
+
+
+
+\---
+
+
+
+\## ☁ AWS
+
+
+
+Planned Topics
+
+
+
+\- IAM
+
+\- VPC
+
+\- EC2
+
+\- ALB
+
+\- Auto Scaling
+
+\- S3
+
+\- CloudWatch
+
+\- EKS
+
+\- Route53
+
+\- RDS
+
+
+
+\---
+
+
+
+\## 🔒 Security
+
+
+
+Topics
+
+
+
+\- SonarQube
+
+\- Trivy
+
+\- Gitleaks
+
+\- Vault
+
+\- OWASP Dependency Check
+
+
+
+\---
+
+
+
+\## 📊 Observability
+
+
+
+Topics
+
+
+
+\- Prometheus
+
+\- Grafana
+
+\- Alertmanager
+
+\- ELK
+
+\- SLI
+
+\- SLO
+
+\- Error Budgets
+
+
+
+\---
+
+
+
+\## 🌿 Git
+
+
+
+Topics
+
+
+
+\- Git Basics
+
+\- Branching Strategy
+
+\- Pull Requests
+
+\- GitFlow
+
+\- Release Strategy
+
+\- Tags
+
+
+
+\---
+
+
+
+\## 🏛 Microservices
+
+
+
+Planned Services
+
+
+
+\- User Service
+
+\- Authentication Service
+
+\- Booking Service
+
+\- Payment Service
+
+\- Search Service
+
+\- Recommendation Service
+
+\- Notification Service
+
+\- Review Service
+
+\- API Gateway
+
+\- Admin Service
+
+
+
+\---
+
+
+
+\## 🛠 Platform
+
+
+
+Contains:
+
+
+
+\- Engineering Decisions
+
+\- Roadmaps
+
+\- Platform Evolution
+
+
+
+\---
+
+
+
+\## 📖 Runbooks
+
+
+
+Examples
+
+
+
+\- Deployment Runbook
+
+\- Rollback Runbook
+
+\- Incident Runbook
+
+\- Disaster Recovery
+
+
+
+\---
+
+
+
+\## 🚑 Troubleshooting
+
+
+
+Common production issues and their solutions.
+
+
+
+\---
+
+
+
+\## 📝 Learning Journal
+
+
+
+Daily learning logs.
+
+
+
+Each day records:
+
+
+
+\- Concepts Learned
+
+\- Questions Asked
+
+\- Mental Models
+
+\- Key Takeaways
+
+
+
+\---
+
+
+
+\## 🎯 Interview Notes
+
+
+
+Interview questions prepared from concepts implemented in this project.
+
+
+
+\---
+
+
+
+\# Learning Workflow
+
+
+
+Every topic follows the same workflow:
+
+
+
+1\. Learn
+
+2\. Understand
+
+3\. Implement
+
+4\. Document
+
+5\. Capture Interview Notes
+
+6\. Update Learning Journal
+
+7\. Commit
+
+8\. Push
+
+
+
+\---
+
+
+
+\# Repository Progress
+
+
+
+| Module | Status |
+
+|---------|--------|
+
+| Documentation Framework | ✅ Complete |
+
+| Jenkins Fundamentals | 🚧 In Progress |
+
+| Kubernetes | ⏳ Planned |
+
+| Terraform | ⏳ Planned |
+
+| AWS | ⏳ Planned |
+
+| Security | ⏳ Planned |
+
+| Observability | ⏳ Planned |
+
+| Microservices | ⏳ Planned |
 

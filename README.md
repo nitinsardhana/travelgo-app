@@ -1,12 +1,12 @@
-\# TravelGo Enterprise DevSecOps Platform
+\# 🚀 TravelGo Enterprise DevSecOps Platform
 
 
 
-\## Vision
+An enterprise-grade DevSecOps platform built from scratch to simulate how modern software is developed, tested, secured, deployed, monitored, and operated in real-world organizations.
 
 
 
-Enterprise-grade DevSecOps platform built from scratch.
+The objective of this project is not only to build a working platform but also to document every concept, architectural decision, and learning throughout the journey.
 
 
 
@@ -14,11 +14,37 @@ Enterprise-grade DevSecOps platform built from scratch.
 
 
 
-\## Technology Stack
+\# 🎯 Project Goals
 
 
 
-\### Infrastructure
+\- Build a complete Enterprise CI/CD Platform
+
+\- Learn DevOps by implementing real-world workflows
+
+\- Simulate enterprise Git branching strategies
+
+\- Implement DevSecOps best practices
+
+\- Build production-style Kubernetes deployments
+
+\- Learn GitOps with ArgoCD
+
+\- Implement SRE practices
+
+\- Deploy the platform on AWS
+
+
+
+\---
+
+
+
+\# 🛠 Technology Stack
+
+
+
+\## Infrastructure
 
 
 
@@ -30,9 +56,15 @@ Enterprise-grade DevSecOps platform built from scratch.
 
 \- EKS
 
+\- IAM
 
 
-\### Containers
+
+\---
+
+
+
+\## Containers \& Orchestration
 
 
 
@@ -44,21 +76,31 @@ Enterprise-grade DevSecOps platform built from scratch.
 
 
 
-\### CI/CD
+\---
+
+
+
+\## CI/CD
 
 
 
 \- Jenkins
 
-\- Shared Libraries
-
 \- Groovy
+
+\- Shared Libraries
 
 \- GitHub Webhooks
 
+\- Multibranch Pipelines
 
 
-\### GitOps
+
+\---
+
+
+
+\## GitOps
 
 
 
@@ -66,7 +108,11 @@ Enterprise-grade DevSecOps platform built from scratch.
 
 
 
-\### Security
+\---
+
+
+
+\## Security
 
 
 
@@ -78,11 +124,15 @@ Enterprise-grade DevSecOps platform built from scratch.
 
 \- OWASP Dependency Check
 
-\- Vault
+\- HashiCorp Vault
 
 
 
-\### API Management
+\---
+
+
+
+\## API Management
 
 
 
@@ -92,7 +142,11 @@ Enterprise-grade DevSecOps platform built from scratch.
 
 
 
-\### Observability
+\---
+
+
+
+\## Observability
 
 
 
@@ -100,13 +154,17 @@ Enterprise-grade DevSecOps platform built from scratch.
 
 \- Grafana
 
-\- AlertManager
+\- Alertmanager
 
-\- ELK
+\- ELK Stack
 
 
 
-\### Messaging
+\---
+
+
+
+\## Messaging
 
 
 
@@ -116,7 +174,11 @@ Enterprise-grade DevSecOps platform built from scratch.
 
 
 
-\### Databases
+\---
+
+
+
+\## Databases
 
 
 
@@ -130,35 +192,43 @@ Enterprise-grade DevSecOps platform built from scratch.
 
 
 
-\## Project Phases
+\# 📂 Repository Structure
 
 
 
-Phase 1 - Local Platform
+```text
+
+travelgo/
 
 
 
-Phase 2 - Enterprise CI/CD
+├── app/
 
+│   ├── docs/
 
+│   ├── travelgo-chart/
 
-Phase 3 - GitOps
+│   ├── k8s/
 
+│   ├── scripts/
 
+│   ├── templates/
 
-Phase 4 - Security
+│   ├── Jenkinsfile
 
+│   ├── Dockerfile
 
+│   └── app.py
 
-Phase 5 - Observability
+│
 
+├── terraform-infra/
 
+│
 
-Phase 6 - Microservices
+└── jenkins/
 
-
-
-Phase 7 - AWS Migration
+```
 
 
 
@@ -166,9 +236,117 @@ Phase 7 - AWS Migration
 
 
 
-Documentation
+\# 📚 Documentation
 
 
 
-See the docs/ folder.
+See the \*\*docs/\*\* folder for the complete Engineering Handbook.
+
+
+
+Topics include:
+
+
+
+\- Jenkins
+
+\- Kubernetes
+
+\- Terraform
+
+\- AWS
+
+\- Security
+
+\- Observability
+
+\- Git
+
+\- Microservices
+
+\- Runbooks
+
+\- Troubleshooting
+
+\- Learning Journal
+
+\- Interview Notes
+
+
+
+\---
+
+
+
+\# 🗺 Roadmap
+
+
+
+| Phase | Status |
+
+|--------|--------|
+
+| Repository Foundation | ✅ |
+
+| Documentation Framework | ✅ |
+
+| Jenkins Fundamentals | 🚧 In Progress |
+
+| Enterprise CI/CD | ⏳ Planned |
+
+| GitOps | ⏳ Planned |
+
+| DevSecOps | ⏳ Planned |
+
+| Observability | ⏳ Planned |
+
+| 10 Microservices | ⏳ Planned |
+
+| AWS Deployment | ⏳ Planned |
+
+
+
+\---
+
+
+
+\# 📖 Learning Philosophy
+
+
+
+Every concept follows the same workflow:
+
+
+
+1\. Learn
+
+2\. Understand
+
+3\. Implement
+
+4\. Document
+
+5\. Capture Interview Notes
+
+6\. Update Learning Journal
+
+7\. Commit
+
+8\. Push
+
+
+
+\---
+
+
+
+\# 👨‍💻 Author
+
+
+
+\*\*Nitin Sardhana\*\*
+
+
+
+Learning by building an enterprise-grade DevSecOps platform from scratch.
 
