@@ -72,65 +72,43 @@ Understand why Jenkins exists.
 
 
 
-\---
+\## Today's Realizations
 
 
 
-\## Interview Questions
+I understood that:
 
 
 
-Q1...
+\- Kubernetes Jenkins agents are ephemeral.
+
+\- Their workspace also disappears when the Pod is deleted.
+
+\- This gives every build a clean environment.
+
+\- Build artifacts must be stored externally before the Pod is destroyed.
 
 
 
-Q2...
+\## Biggest Learning Today
 
 
 
-\---
+Today I realized that Jenkins Controller never builds code.
 
 
 
-\## Challenges
+It only schedules builds.
 
 
 
-Didn't understand Webhooks initially.
+The actual execution happens on Jenkins Agents.
 
 
 
-\---
+Another important realization was that if agents are ephemeral Kubernetes Pods, their workspace is also ephemeral and disappears when the Pod is deleted.
 
 
 
-\## Key Takeaways
-
-
-
-Jenkins is an automation server.
-
-
-
-\---
-
-
-
-\## Tomorrow
-
-
-
-Controller
-
-
-
-Agent
-
-
-
-Workspace
-
-
-
-Queue
+This ensures every build starts with a clean environment.
 
