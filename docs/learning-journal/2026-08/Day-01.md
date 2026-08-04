@@ -209,3 +209,94 @@ Pipeline Execution
 ↓
 
 Cleanup
+
+********************************************************************************************************************
+
+---
+
+# Today's Learning
+
+Today I understood the complete Jenkins scheduling process.
+
+I learned that:
+
+- A Node is the machine.
+- An Agent is the Jenkins process running on the machine.
+- Labels help Jenkins choose the correct node.
+- Executors decide how many builds a node can execute simultaneously.
+- If no matching node is available, Jenkins keeps the build in the queue.
+- If multiple matching nodes exist, Jenkins schedules the build on one with a free executor.
+
+One important realization today was:
+
+> Jenkins does not randomly execute pipelines.
+
+It follows a well-defined scheduling process.
+
+---
+
+# Questions I Asked Today
+
+- Why do we need labels?
+
+- What is the difference between Node and Agent?
+
+- What happens if multiple nodes have the same label?
+
+- What happens if every matching node is offline?
+
+- How does Jenkins choose a node?
+
+---
+
+# Today's Mental Model
+
+Developer
+
+↓
+
+Git Push
+
+↓
+
+GitHub
+
+↓
+
+Webhook
+
+↓
+
+Controller
+
+↓
+
+Queue
+
+↓
+
+Labels
+
+↓
+
+Node
+
+↓
+
+Executor
+
+↓
+
+Workspace
+
+↓
+
+Checkout SCM
+
+↓
+
+Pipeline
+
+↓
+
+Cleanup
