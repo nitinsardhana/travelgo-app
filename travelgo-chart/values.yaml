@@ -2,7 +2,7 @@ replicaCount: 3
 
 image:
   repository: travelgo
-  tag: "1"
+  tag: "10"
   pullPolicy: Never
 
 service:
@@ -10,3 +10,12 @@ service:
   port: 80
   targetPort: 5000
   nodePort: 30080
+
+resources:
+  requests:
+    cpu: "100m"
+    memory: "128Mi"
+
+  limits:
+    cpu: "500m"
+    memory: "256Mi"

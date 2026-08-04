@@ -1,0 +1,22 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+
+metadata:
+  name: travelgo-alert-rules
+  labels:
+    release: monitoring
+
+spec:
+  groups:
+    - name: travelgo.rules
+      rules:
+        - alert: TravelGoPodDown
+          expr: kube_deployment_status_replicas_available{deployment="travelgo-deployment"} < 3
+          for: 1m
+
+          labels:
+            severity: critical
+
+          annotations:
+            summary: "TravelGo Pod Down"
+            description: "One or more TravelGo pods are unavailable."
