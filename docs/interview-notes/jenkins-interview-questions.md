@@ -76,3 +76,59 @@ Answer:
 
 Because the repository must be cloned into the workspace before Docker builds, SonarQube scans, tests, or Helm deployments can execute.
 
+
+
+\--------------------------------------------------
+
+
+
+Q. What is a Jenkins Executor?
+
+
+
+Answer:
+
+
+
+An Executor is a slot on a Jenkins Agent that executes one build at a time.
+
+
+
+\--------------------------------------------------
+
+
+
+Q. Why shouldn't we configure too many executors?
+
+
+
+Answer:
+
+
+
+Because builds compete for CPU, RAM, Disk I/O and Network resources.
+
+
+
+Too many executors increase context switching and reduce overall build performance.
+
+
+
+\--------------------------------------------------
+
+
+
+Q. What is Context Switching?
+
+
+
+Answer:
+
+
+
+Context switching is the process where the CPU saves the state of one running process and loads another so multiple processes can share CPU time.
+
+
+
+Excessive context switching reduces performance because the CPU spends more time switching than executing useful work.
+
