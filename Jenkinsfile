@@ -1,3 +1,6 @@
+@Library('travelgo-shared-library') _
+
+
 pipeline {
     agent any
 
